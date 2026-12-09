@@ -1,0 +1,11 @@
+#!/bin/bash
+set -euxo pipefail
+
+dnf install -y docker
+systemctl enable --now docker
+
+docker run -d \
+  --name cloudforge \
+  --restart unless-stopped \
+  -p ${app_port}:3000 \
+  ${container_image}

@@ -1,0 +1,16 @@
+# Remote state. Create the bucket first, then rename this file to backend.tf and run `terraform init`.
+#
+# aws s3api create-bucket --bucket YOUR-UNIQUE-STATE-BUCKET --region ap-south-1 \
+#   --create-bucket-configuration LocationConstraint=ap-south-1
+# aws s3api put-bucket-versioning --bucket YOUR-UNIQUE-STATE-BUCKET \
+#   --versioning-configuration Status=Enabled
+#
+# terraform {
+#   backend "s3" {
+#     bucket       = "YOUR-UNIQUE-STATE-BUCKET"
+#     key          = "cloudforge/dev/terraform.tfstate"
+#     region       = "ap-south-1"
+#     encrypt      = true
+#     use_lockfile = true
+#   }
+# }
